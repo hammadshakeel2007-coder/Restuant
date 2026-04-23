@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+  <meta name="description" content="Global Bites – Delicious food from around the world. Fresh ingredients, unforgettable taste.">
+  <title>Global Bites | Delicious World Food</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/css/lightbox.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="#home"><i class="fas fa-utensils me-2 gold-text"></i>Global Bites</a>
+    <div class="d-flex align-items-center">
+      <div class="cart-icon" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas">
+        <i class="fas fa-shopping-cart"></i>
+        <span id="cartCountBadge" class="cart-count">0</span>
+      </div>
+      <button class="navbar-toggler ms-2 border-gold" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+      </button>
+    </div>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#menu">Menu</a></li>
+        <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+        <li class="nav-item"><a class="nav-link" href="#testimonials">Testimonials</a></li>
+        <li class="nav-item"><a class="nav-link" href="#reservation">Reservation</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Cart Offcanvas -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartOffcanvasLabel">
+  <div class="offcanvas-header border-bottom border-gold">
+    <h5 class="offcanvas-title gold-text" id="cartOffcanvasLabel"><i class="fas fa-shopping-cart"></i> Your Cart</h5>
+    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body">
+    <div id="cartItemsList"></div>
+    <div class="mt-4 pt-3 border-top border-gold">
+      <div class="d-flex justify-content-between fs-5 fw-bold">
+        <span>Total:</span>
+        <span id="cartTotalPrice">$0</span>
+      </div>
+      <button class="btn btn-gold w-100 mt-3" id="checkoutBtn">Checkout</button>
+    </div>
+  </div>
+</div>
+
+<section id="home" class="hero-section">
+  <div class="hero-overlay"></div>
+  <div class="container hero-content text-center text-white" data-aos="fade-up">
+    <h1 class="display-3 ff-playfair fw-bold gold-text mb-3">Delicious Food<br>From Every Corner</h1>
+    <p class="lead mb-4">Fresh ingredients, authentic taste, unforgettable experience.</p>
+    <div class="d-flex flex-wrap justify-content-center gap-3">
+      <a href="#menu" class="btn btn-gold"><i class="fas fa-book-open me-2"></i>Explore Menu</a>
+      <a href="#reservation" class="btn btn-outline-gold"><i class="fas fa-calendar-alt me-2"></i>Reserve Table</a>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="py-5" style="background: url('https://images.pexels.com/photos/769969/pexels-photo-769969.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2') center/cover fixed; background-color: rgba(0,0,0,0.7); background-blend-mode: overlay;">
+  <div class="container py-5" data-aos="fade-up">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <h2 class="section-title gold-text">Our Passion</h2>
+        <p class="fs-5 mt-4">We believe great food brings people together. Every dish is crafted with love, using the finest ingredients and time‑honored techniques from around the world.</p>
+        <div class="mt-4"><i class="fas fa-check-circle gold-text me-2"></i>Only the freshest ingredients</div>
+        <div><i class="fas fa-check-circle gold-text me-2"></i>Chefs with global experience</div>
+      </div>
+      <div class="col-lg-6">
+        <img src="https://images.pexels.com/photos/262978/pexels-photo-262978.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Elegant restaurant interior" class="img-fluid rounded-4 shadow-lg" loading="lazy" style="border: 2px solid var(--gold);">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="menu" class="py-5 bg-dark-surface">
+  <div class="container py-4" data-aos="fade-up">
+    <h2 class="section-title text-center gold-text mb-2">Our Delicious Menu</h2>
+    <p class="text-center text-muted mb-4">Every bite tells a story</p>
+    
+    <!-- Search only – no category filters (Italian/other removed) -->
+    <div class="d-flex justify-content-end mb-4">
+      <input type="text" id="menuSearch" class="search-box" placeholder="🔍 Search dish...">
+    </div>
+
+    <div class="row g-4" id="menu-grid"></div>
+    <div class="text-center mt-5" id="loadMoreContainer">
+      <button class="btn btn-outline-gold" id="loadMoreBtn">Load More Dishes <i class="fas fa-chevron-down ms-1"></i></button>
+    </div>
+  </div>
+</section>
+
+<section id="gallery" class="py-5">
+  <div class="container" data-aos="fade-up">
+    <h2 class="section-title text-center gold-text mb-5">Visual Journey</h2>
+    <div class="row g-4">
+      <div class="col-md-4 col-6"><a href="https://images.pexels.com/photos/1279330/pexels-photo-1279330.jpeg?auto=compress&cs=tinysrgb&w=800" data-lightbox="gallery"><img src="https://images.pexels.com/photos/1279330/pexels-photo-1279330.jpeg?auto=compress&cs=tinysrgb&w=400" class="img-fluid gallery-img" alt="Pizza"></a></div>
+      <div class="col-md-4 col-6"><a href="https://images.pexels.com/photos/958545/pexels-photo-958545.jpeg?auto=compress&cs=tinysrgb&w=800" data-lightbox="gallery"><img src="https://images.pexels.com/photos/958545/pexels-photo-958545.jpeg?auto=compress&cs=tinysrgb&w=400" class="img-fluid gallery-img" alt="Tacos"></a></div>
+      <div class="col-md-4 col-6"><a href="https://images.pexels.com/photos/1437267/pexels-photo-1437267.jpeg?auto=compress&cs=tinysrgb&w=800" data-lightbox="gallery"><img src="https://images.pexels.com/photos/1437267/pexels-photo-1437267.jpeg?auto=compress&cs=tinysrgb&w=400" class="img-fluid gallery-img" alt="Pad Thai"></a></div>
+      <div class="col-md-4 col-6"><a href="https://images.pexels.com/photos/70497/pexels-photo-70497.jpeg?auto=compress&cs=tinysrgb&w=800" data-lightbox="gallery"><img src="https://images.pexels.com/photos/70497/pexels-photo-70497.jpeg?auto=compress&cs=tinysrgb&w=400" class="img-fluid gallery-img" alt="Pasta"></a></div>
+    </div>
+  </div>
+</section>
+
+<section id="testimonials" class="py-5 bg-dark-surface">
+  <div class="container" data-aos="fade-up">
+    <h2 class="section-title text-center gold-text mb-5">Guest Love</h2>
+    <div class="row g-4">
+      <div class="col-md-4"><div class="testimonial-card"><i class="fas fa-star gold-text"></i><i class="fas fa-star gold-text"></i><i class="fas fa-star gold-text"></i><i class="fas fa-star gold-text"></i><i class="fas fa-star gold-text"></i><p class="mt-3 fst-italic">"Absolutely delicious! Every dish we tried was bursting with flavor."</p><h5 class="gold-text mt-3">— Maria S.</h5></div></div>
+      <div class="col-md-4"><div class="testimonial-card"><i class="fas fa-star gold-text"></i><i class="fas fa-star gold-text"></i><i class="fas fa-star gold-text"></i><i class="fas fa-star gold-text"></i><i class="fas fa-star gold-text"></i><p class="mt-3 fst-italic">"From appetizers to dessert, everything was perfect. Highly recommended!"</p><h5 class="gold-text mt-3">— James L.</h5></div></div>
+      <div class="col-md-4"><div class="testimonial-card"><i class="fas fa-star gold-text"></i><i class="fas fa-star gold-text"></i><i class="fas fa-star gold-text"></i><i class="fas fa-star gold-text"></i><i class="fas fa-star gold-text"></i><p class="mt-3 fst-italic">"Amazing ambiance and the staff is so friendly. A must-visit!"</p><h5 class="gold-text mt-3">— Priya K.</h5></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="reservation" class="py-5">
+  <div class="container" data-aos="fade-up">
+    <div class="row align-items-center">
+      <div class="col-lg-5 mb-4">
+        <h2 class="section-title gold-text">Reserve a Table</h2>
+        <p><i class="fas fa-phone-alt gold-text me-2"></i> +1 234 567 890</p>
+      </div>
+      <div class="col-lg-7">
+        <div class="p-4 rounded-4" style="background: #1f1c1a;">
+          <form id="reservationForm">
+            <div class="row g-3">
+              <div class="col-md-6"><input type="text" class="form-control" placeholder="Name" required></div>
+              <div class="col-md-6"><input type="email" class="form-control" placeholder="Email"></div>
+              <div class="col-md-6"><input type="tel" class="form-control" placeholder="Phone" required></div>
+              <div class="col-md-6"><input type="date" class="form-control" required></div>
+              <div class="col-md-6"><input type="time" class="form-control" required></div>
+              <div class="col-md-6"><select class="form-select"><option>2 Guests</option><option>4 Guests</option><option>6+</option></select></div>
+              <div class="col-12"><textarea class="form-control" rows="2" placeholder="Special requests"></textarea></div>
+              <div class="col-12"><button type="submit" class="btn btn-gold w-100">Book Now</button></div>
+            </div>
+            <div id="formMessage" class="mt-3 text-center gold-text"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="py-5 bg-dark-surface">
+  <div class="container text-center" data-aos="fade-up">
+    <h2 class="section-title gold-text mb-4">Contact</h2>
+    <div class="row">
+      <div class="col-md-4"><i class="fas fa-envelope fa-2x gold-text mb-2"></i><p>hammaddev407gmail.com</p></div>
+      <div class="col-md-4"><i class="fas fa-phone fa-2x gold-text mb-2"></i><p>+92 3315048654</p></div>
+    </div>
+  </div>
+</section>
+<footer class="footer py-3 text-center text-muted"><small>© 2026 Global Bites – Delicious food, globally inspired</small></footer>
+
+<button id="backToTop"><i class="fas fa-arrow-up"></i></button>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/js/lightbox.min.js"></script>
+<script src="javascript.js"></script>
+</body>
+</html>
